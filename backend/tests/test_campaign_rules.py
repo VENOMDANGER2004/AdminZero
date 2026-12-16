@@ -100,6 +100,65 @@ def test_email_needs_unsubscribe_and_subject():
     assert checks["opt_out"].status == "fail"
 
 
+CHAI = dict(merchant_name="Chai Point Cafe", promo_code="CHAI10", discount_value=10,
+            original_price=100, final_price=90)
+
+
+def test_promo_code_does_not_count_as_merchant_name():
+    checks = _checks(**CHAI, message="Brew House: 10% off all coffee, Rs. 100 now Rs. 90. Code CHAI10. "
+                     "Valid till 27 Dec. T&C apply. Reply STOP to opt out.")
+    assert checks["merchant_name"].status == "warn"
+    assert "Brew House" in checks["merchant_name"].detail
+
+
+def test_product_word_alone_is_not_merchant_name():
+    checks = _checks(**CHAI, message="Brew House: 10% off all chai, Rs. 100 now Rs. 90. Code CHAI10. "
+                     "Valid till 27 Dec. T&C apply. Reply STOP to opt out.")
+    assert checks["merchant_name"].status == "warn"
+
+
+def test_merchant_name_link_is_not_a_mention():
+    checks = _checks(message="20% off all thalis, now Rs. 400. Use code KESAR20. Valid till 27 Dec. "
+                     "T&C apply. https://kesarkitchen.in Reply STOP to opt out.")
+    assert checks["merchant_name"].status == "warn"
+
+
+def test_short_or_split_merchant_name_passes():
+    for msg in ("Chai Point: 10% off, Rs. 100 now Rs. 90.", "CHAI POINT CAFE: 10% off, Rs. 100 now Rs. 90."):
+        checks = _checks(**CHAI, message=msg + " Code CHAI10. Valid till 27 Dec. T&C apply. Reply STOP to opt out.")
+        assert checks["merchant_name"].status == "pass", msg
+    checks = _checks(merchant_name="PeakFit Supplements", message="Peak Fit: 20% off all whey, now Rs. 400. "
+                     "Use code KESAR20. Valid till 27 Dec. T&C apply. Reply STOP to opt out.")
+    assert checks["merchant_name"].status == "pass"
+
+
+def test_promo_code_and_stop_are_not_shouting():
+    checks = _checks(**CHAI, message="Chai Point Cafe: BEST chai, GREAT deal. 10% off, Rs. 100 now Rs. 90. "
+                     "Code CHAI10. Valid till 27 Dec. T&C apply. Reply STOP to opt out.")
+    assert checks["claims_tone"].status == "pass", checks["claims_tone"].detail
+
+
+def test_three_real_caps_words_still_warn():
+    checks = _checks(**CHAI, message="Chai Point Cafe: BEST chai, GREAT deal, HUGE savings. 10% off, Rs. 100 "
+                     "now Rs. 90. Code CHAI10. Valid till 27 Dec. T&C apply. Reply STOP to opt out.")
+    assert checks["claims_tone"].status == "warn"
+    assert "CHAI" not in checks["claims_tone"].detail and "STOP" not in checks["claims_tone"].detail
+
+
+def test_announcement_without_offer_needs_no_end_date_in_copy():
+    checks = _checks(discount_type="none", discount_value=None, original_price=None, final_price=None,
+                     promo_code=None, message="Kesar Kitchen opens its new outlet on 20 Dec! Reply STOP to opt out.")
+    assert checks["dates"].status == "pass", checks["dates"].detail
+
+
+def test_announcement_with_bad_dates_still_fails():
+    checks = _checks(discount_type="none", discount_value=None, original_price=None, final_price=None,
+                     promo_code=None, start_date=(TODAY - timedelta(days=9)).isoformat(),
+                     end_date=(TODAY - timedelta(days=1)).isoformat(),
+                     message="Kesar Kitchen opens its new outlet soon! Reply STOP to opt out.")
+    assert checks["dates"].status == "fail"
+
+
 def test_examples_have_expected_verdicts():
     verdicts = {}
     for ex in example_campaigns(TODAY):

@@ -97,6 +97,65 @@ pytest
 
 The LLM step is tested with fake clients, so tests need no API key or network.
 
+## Manual testing: steps, cases and observations
+
+These are hand tests of the running app in rules-only mode (no `LLM_API_KEY`), done on Windows with Python 3.10 and Node 26. The first round found three rule bugs; they are fixed (see [Issues found and fixed](#issues-found-and-fixed)) and the tables show the results after the fixes. All 29 pytest tests pass.
+
+### Steps
+
+1. Start the backend and frontend (see [Run it locally](#run-it-locally-windows)).
+2. Open http://localhost:5173. The sidebar should show **Backend online · rules-only mode**.
+3. **In the browser:** open **Campaign QC Agent**, click one of the three example buttons, then **Run QC**. Read the verdict and the list of checks.
+4. **All cases at once:** with the backend running, from `backend/`:
+   ```powershell
+   .venv\Scripts\python -X utf8 scripts\try_cases.py
+   ```
+   [`scripts/try_cases.py`](backend/scripts/try_cases.py) posts every case below to `/api/agents/campaign-qc/run` and prints the verdict and each failed or warned check. Dates are relative to today, so the results are the same on any day.
+5. Open **Agent Console** and check that every run appears, with the right totals and outcome counts.
+
+### Built-in examples
+
+| Example | Verdict | Score | What the agent caught |
+|---|---|---|---|
+| Clean WhatsApp offer | ✅ approved | 100 | Nothing; all 11 checks pass |
+| Broken SMS blast | ⛔ blocked | 0 | 5 fails: `{name}` placeholder left in, copy says 30% but offer is 25%, ₹2,000 − 25% is ₹1,500 not ₹1,600, wrong end date, code FIT20 vs FIT25. 5 warns: ₹ and 💪 force Unicode (3 SMS segments), bit.ly shortener (DLT risk), no opt-out, no T&C, "GUARANTEED" + ALL CAPS + "!!" |
+| Expired email campaign | ⛔ blocked | 42 | Offer already ended, no unsubscribe link (fails); 88-character subject (warn) |
+
+### Custom cases
+
+Base case: an SMS for "Chai Point Cafe", 10% off, ₹100 → ₹90, code CHAI10, valid for 5 days, with T&C and "Reply STOP". Each case changes one thing.
+
+| # | Case | Verdict | Score | Observation | Correct? |
+|---|---|---|---|---|---|
+| A1 | Clean SMS (control) | approved | 100 | All 10 checks pass | ✅ |
+| A2 | Message padded to 450 characters | needs review | 92 | "GSM-7, 450 characters, 3 SMS segments… costs 3×" | ✅ |
+| A3 | Flat ₹20 off but final price still ₹90 | blocked | 75 | "₹100 with ₹20 off is ₹80, not ₹90" | ✅ |
+| A4 | End date before start date | blocked | 75 | "Start date … is after the end date …" | ✅ |
+| A5 | Offer starts in 30 days | approved | 100 | Scheduled offers are allowed | ✅ |
+| A6 | No opt-out, no T&C, "BEST", "100% GUARANTEED!" | needs review | 76 | Warns for opt-out, T&C and the word "guaranteed". Only 2 caps words remain once CHAI10 is not counted, so no caps warning | ✅ (fixed, issue 2) |
+| A7 | Promo code removed from the copy | blocked | 75 | "Promo code CHAI10 is set up but missing from the copy" | ✅ |
+| A8 | Copy signed "Brew House" instead of Chai Point Cafe | needs review | 92 | "'Chai Point Cafe' is not named… The copy opens with 'Brew House:', which is not this merchant's name." | ✅ (fixed, issue 1) |
+| A9 | WhatsApp with an `http://` link | needs review | 92 | "uses http, which browsers mark as not secure" | ✅ |
+| A10 | Store-opening announcement, no discount | approved | 100 | Dates checked for validity only; no offer, so no end date needed in the copy | ✅ (fixed, issue 3) |
+| A11 | Two caps words ("BEST", "GREAT") + "Reply STOP" | approved | 100 | CHAI10 and STOP are no longer counted as shouting | ✅ (fixed, issue 2) |
+| B1 | Empty message | HTTP 422 | n/a | "String should have at least 1 character" | ✅ |
+| B2 | Discount of −5 | HTTP 422 | n/a | "Input should be greater than or equal to 0" | ✅ |
+| B3 | Channel "telegram" | HTTP 422 | n/a | "Input should be 'sms', 'whatsapp' or 'email'" | ✅ |
+
+**Agent Console:** every valid run was logged with status `success`, about 1 ms each and 0 LLM calls. The Approved / Needs Review / Blocked bars matched the verdicts returned. Invalid requests (B1–B3) are rejected before a run starts, so they are not logged. No errors appeared in the browser console, and the "Soon" agent pages load their placeholder text.
+
+### Issues found and fixed
+
+All three are fixed in [`rules.py`](backend/app/agents/campaign_qc/rules.py), with tests in [`test_campaign_rules.py`](backend/tests/test_campaign_rules.py). Six of the new tests fail on the old code. The other two guard against overcorrecting.
+
+| # | Problem (before) | Fix |
+|---|---|---|
+| 1 | **Merchant-name check was easy to fool** (`check_merchant_name`). One distinctive word of the name anywhere in the copy was enough, even inside the promo code (CHAI10 contains "chai") or as a product word ("all chai"). Copy signed by a different brand was approved. | The promo code, `code …` mentions and links are ignored. Name words must match as whole words, and when the name has two or more distinctive words, at least two must appear ("Chai Point" passes; "all chai" does not). The full name in any spacing or case still passes ("CHAI POINT CAFE", "Peak Fit" for PeakFit). If the copy opens with a sender label such as "Brew House:", the warning names it. |
+| 2 | **ALL-CAPS check counted words that should be exempt** (`check_claims_and_tone`). Codes were split into letters, so CHAI10 counted as "CHAI", and "STOP" in the required opt-out line was counted too. | Letter-and-digit tokens such as CHAI10 stay whole and are skipped as codes. STOP and UNSUBSCRIBE are exempt. Three real caps words still warn. |
+| 3 | **Non-offer messages got offer-date warnings** (`check_dates`). An announcement with no discount or code was told the copy did not show when "the offer" ends. Dates in it (an opening day) were compared against the end date. | With no discount and no promo code, the copy is not checked for an end date. The date range itself is still checked: a start after the end, or a campaign that already ended, still fails. |
+
+Not tested here: the LLM language review and rewrite (needs `LLM_API_KEY`), live link checking (`CHECK_LIVE_LINKS=true`) and the Docker/n8n setup.
+
 ## Deploy
 
 **Backend on Render:** New → Web Service → connect this repo.

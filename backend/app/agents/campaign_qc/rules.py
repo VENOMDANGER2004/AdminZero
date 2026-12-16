@@ -301,6 +301,13 @@ def check_dates(c: CampaignInput, today: date) -> Iterable[CheckResult]:
     if s and (e - s).days > 90:
         findings.append(("warn", f"The offer runs {(e - s).days} days; long offers are often a date typo.", None))
 
+    if not has_offer:
+        # No discount or code, so there is no offer expiry to show. Dates in the copy
+        # (an opening day, an event day) are not checked against the end date.
+        yield _combine("dates", name, findings,
+                       f"Campaign dates are valid (ends {e:%d %b %Y}). No offer, so the copy does not need an end date.")
+        return
+
     mentioned = dates_in_text(full_text(c))
     end_dm = (e.day, e.month)
     relative = _RELATIVE_EXPIRY.search(full_text(c))
@@ -427,6 +434,9 @@ _RISKY = [
 ]
 
 
+_CAPS_EXEMPT = {"STOP", "UNSUBSCRIBE"}
+
+
 def check_claims_and_tone(c: CampaignInput, today: date) -> Iterable[CheckResult]:
     name = "Claims and tone"
     text = full_text(c)
@@ -439,8 +449,11 @@ def check_claims_and_tone(c: CampaignInput, today: date) -> Iterable[CheckResult
                          "can be misleading and trigger spam filters.",
                          "Replace with specific, provable statements."))
 
+    # Whole alphanumeric tokens, so codes like CHAI10 stay whole and are skipped as codes,
+    # not counted as the word "CHAI". Opt-out keywords are required wording, not shouting.
     code = (c.promo_code or "").upper()
-    caps = [w for w in re.findall(r"[A-Za-z]{4,}", text) if w.isupper() and w != code]
+    caps = [w for w in re.findall(r"[A-Za-z0-9]+", text)
+            if len(w) >= 4 and w.isalpha() and w.isupper() and w != code and w not in _CAPS_EXEMPT]
     if len(caps) >= 3:
         findings.append(("warn", f"{len(caps)} words in ALL CAPS ({', '.join(caps[:4])}…) read as shouting.",
                          "Use normal capitalisation."))
@@ -457,17 +470,46 @@ _GENERIC_NAME_WORDS = {
 }
 
 
+# A sender label at the start of the message, as in "Brew House: 20% off...".
+_SENDER_LABEL = re.compile(r"^\s*([A-Z][\w'&.-]*(?:\s+[A-Z&][\w'&.-]*){0,3})\s*:(?!//)")
+
+
+def _word_in(word: str, text_lower: str) -> bool:
+    """Whole-word match that also accepts the word split by a space or symbol ('PeakFit' ~ 'Peak Fit')."""
+    pattern = r"[\s&'.-]?".join(re.escape(ch) for ch in word.lower())
+    return re.search(rf"(?<![a-z0-9]){pattern}(?![a-z0-9])", text_lower) is not None
+
+
 def check_merchant_name(c: CampaignInput, today: date) -> Iterable[CheckResult]:
-    text = _norm(full_text(c))
+    # The promo code and links do not tell customers who is writing (CHAI10 and
+    # chaipoint.in are not a mention of Chai Point Cafe), so leave them out.
+    text = full_text(c)
+    for url in urls_in_text(text):
+        text = text.replace(url, " ")
+    text = _CODE_MENTION.sub(" ", text)
+    if c.promo_code:
+        text = re.sub(re.escape(c.promo_code), " ", text, flags=re.I)
+
     distinctive = [w for w in re.findall(r"[A-Za-z0-9]+", c.merchant_name)
                    if len(w) >= 3 and w.lower() not in _GENERIC_NAME_WORDS]
-    if _norm(c.merchant_name) in text or any(_norm(w) in text for w in distinctive):
+    # A product word alone ("all chai") is not the name: with two or more distinctive
+    # words, at least two must appear ("Chai Point" is enough for Chai Point Cafe).
+    needed = min(2, len(distinctive))
+    named = _norm(c.merchant_name) in _norm(text) or (
+        needed > 0 and sum(_word_in(w, text.lower()) for w in distinctive) >= needed
+    )
+
+    if named:
         yield CheckResult(id="merchant_name", name="Merchant named", status="pass",
                           detail=f"'{c.merchant_name}' is named, so customers know who is writing.")
-    else:
-        yield CheckResult(id="merchant_name", name="Merchant named", status="warn",
-                          detail=f"'{c.merchant_name}' is not named in the copy, so customers may not recognise the sender.",
-                          fix=f"Mention {c.merchant_name} early in the message.")
+        return
+
+    detail = f"'{c.merchant_name}' is not named in the copy, so customers may not recognise the sender."
+    label = _SENDER_LABEL.match(c.message)
+    if label:
+        detail += f" The copy opens with '{label.group(1)}:', which is not this merchant's name."
+    yield CheckResult(id="merchant_name", name="Merchant named", status="warn", detail=detail,
+                      fix=f"Mention {c.merchant_name} early in the message.")
 
 
 ALL_CHECKS: list[Callable[..., Iterable[CheckResult]]] = [
