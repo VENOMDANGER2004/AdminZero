@@ -6,6 +6,7 @@ import CampaignQC from "./pages/CampaignQC.jsx";
 import Console from "./pages/Console.jsx";
 import Overview from "./pages/Overview.jsx";
 import Planned from "./pages/Planned.jsx";
+import ReportAgent from "./pages/ReportAgent.jsx";
 
 function BackendStatus() {
   const [state, setState] = useState({ kind: "checking" });
@@ -79,6 +80,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Overview />} />
           <Route path="/agents/campaign-qc" element={<CampaignQC />} />
+          <Route path="/agents/report-agent" element={<ReportAgent />} />
           <Route path="/agents/:agentId" element={<Planned />} />
           <Route path="/console" element={<Console />} />
           <Route path="*" element={<Overview />} />

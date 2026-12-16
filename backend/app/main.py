@@ -16,10 +16,12 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from . import __version__, db
 from .agents.campaign_qc import CampaignQCAgent
+from .agents.report_agent import ReportAgent, ReportStore
+from .agents.report_agent.data import DEFAULT_DATA_DIR
 from .config import Settings, get_settings
 from .llm import LLMClient
 from .monitoring import RateLimiter
-from .routers import campaign_qc, console
+from .routers import campaign_qc, console, report_agent
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
@@ -64,6 +66,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.campaign_qc = CampaignQCAgent(
         llm, live_check=_live_link_checker if settings.check_live_links else None
     )
+    app.state.report_store = ReportStore(settings.report_db_path, settings.report_data_dir or DEFAULT_DATA_DIR)
+    app.state.report_agent = ReportAgent(llm, app.state.report_store)
 
     @app.get("/api/health", tags=["Health"])
     def health() -> dict:
@@ -75,6 +79,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         }
 
     app.include_router(campaign_qc.router)
+    app.include_router(report_agent.router)
     app.include_router(console.router)
     return app
 

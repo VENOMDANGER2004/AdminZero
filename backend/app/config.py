@@ -20,6 +20,9 @@ class Settings(BaseSettings):
     llm_timeout_s: float = 30.0
 
     database_path: str = "adminzero.db"
+    # Report Agent: read-only copy of data/merchants.csv and data/daily_metrics.csv, rebuilt at startup.
+    report_db_path: str = "report_data.db"
+    report_data_dir: str = ""  # empty = backend/data
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
 
     # Public-demo protection: LLM-backed runs allowed per visitor IP per window.
