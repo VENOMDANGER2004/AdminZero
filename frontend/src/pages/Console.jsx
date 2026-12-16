@@ -2,6 +2,13 @@ import { useCallback, useEffect, useState } from "react";
 import { AGENTS } from "../agents.js";
 import { api } from "../api.js";
 
+const REPORT_OUTCOMES = {
+  saved_report: "Saved report",
+  llm_sql: "LLM-written SQL",
+  no_match: "No match",
+  weekly_report: "Weekly email",
+};
+
 const agentName = (id) => AGENTS.find((a) => a.id === id)?.name || id;
 
 function timeAgo(iso) {
@@ -30,6 +37,8 @@ export default function Console() {
   useEffect(load, [load]);
 
   const verdicts = stats?.campaign_qc_verdicts || {};
+  const reportOutcomes = stats?.report_agent_outcomes || {};
+  const reportTotal = Object.values(reportOutcomes).reduce((a, b) => a + b, 0);
   const verdictTotal = Object.values(verdicts).reduce((a, b) => a + b, 0);
 
   return (
@@ -95,6 +104,23 @@ export default function Console() {
                       <div className={`fill ${v}`} style={{ width: `${(100 * (verdicts[v] || 0)) / verdictTotal}%` }} />
                     </div>
                     <span>{verdicts[v] || 0}</span>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {reportTotal > 0 && (
+            <section className="panel">
+              <h2>Report Agent outcomes</h2>
+              <div className="bars">
+                {Object.entries(REPORT_OUTCOMES).map(([key, name]) => (
+                  <div key={key} className="bar-row">
+                    <span>{name}</span>
+                    <div className="bar">
+                      <div className="fill single" style={{ width: `${(100 * (reportOutcomes[key] || 0)) / reportTotal}%` }} />
+                    </div>
+                    <span>{reportOutcomes[key] || 0}</span>
                   </div>
                 ))}
               </div>

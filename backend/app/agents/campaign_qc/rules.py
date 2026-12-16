@@ -86,8 +86,10 @@ _RELATIVE_EXPIRY = re.compile(
     re.I,
 )
 
-_PERCENT_AFTER = re.compile(r"(\d{1,3}(?:\.\d+)?)\s*%\s*(?:off|discount|cashback|savings?)", re.I)
-_PERCENT_BEFORE = re.compile(r"\b(?:flat|up\s*to|upto|save|extra|get)\s*(\d{1,3}(?:\.\d+)?)\s*%", re.I)
+# "25%", "25 percent" and "25 per cent" all state a percentage (SMS rewrites often spell it out).
+_PCT = r"\s*(?:%|per\s?cent\b)"
+_PERCENT_AFTER = re.compile(r"(\d{1,3}(?:\.\d+)?)" + _PCT + r"\s*(?:off|discount|cashback|savings?)", re.I)
+_PERCENT_BEFORE = re.compile(r"\b(?:flat|up\s*to|upto|save|extra|get)\s*(\d{1,3}(?:\.\d+)?)" + _PCT, re.I)
 _RUPEE = r"(?:₹|rs\.?|inr)\s*"
 _MONEY = re.compile(rf"{_RUPEE}(\d[\d,]*(?:\.\d+)?)", re.I)
 _FLAT_AFTER = re.compile(rf"{_RUPEE}(\d[\d,]*)\s*(?:/-)?\s*(?:off|discount|cashback)", re.I)

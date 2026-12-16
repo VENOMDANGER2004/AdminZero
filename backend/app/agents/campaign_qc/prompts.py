@@ -18,6 +18,7 @@ Hard rules for the corrected copy:
 - The offer settings are the source of truth. Use ONLY the discount, prices, promo code,
   dates and links from the offer settings, never different ones from the original copy.
 - Never invent an offer, price, date, link or claim that is not in the settings.
+- If the settings give no prices, do not mention any price in the copy.
 - Keep the merchant's voice and language (including Hinglish if used).
 - Respect channel limits: SMS should fit one segment where possible (write "Rs." not "₹",
   no emoji); WhatsApp body under 1,024 characters; email subject under 60 characters.
@@ -45,6 +46,11 @@ def build_user_prompt(c: CampaignInput, checks: list[CheckResult]) -> str:
         "start_date": c.start_date.isoformat() if c.start_date else None,
         "end_date": c.end_date.isoformat() if c.end_date else None,
     }
+    # When the offer's own prices contradict its discount, neither price can be trusted, so the
+    # rewrite must not repeat one. A person fixes the settings; the rule check already says how.
+    prices_broken = any(ch.id == "price_math" and ch.status == "fail" for ch in checks)
+    if prices_broken:
+        settings["original_price"] = settings["final_price"] = None
     rule_results = [
         {"check": ch.name, "status": ch.status, "detail": ch.detail, "fix": ch.fix}
         for ch in checks
@@ -58,6 +64,9 @@ def build_user_prompt(c: CampaignInput, checks: list[CheckResult]) -> str:
         json.dumps(rule_results, indent=2, ensure_ascii=False) if rule_results else "None, all rules passed.",
         "",
     ]
+    if prices_broken:
+        parts += ["NOTE: The offer's prices do not match its discount, so they are left out above. "
+                  "Do not state any price in the corrected copy; state the discount only.", ""]
     if c.subject:
         parts += ["ORIGINAL EMAIL SUBJECT:", c.subject, ""]
     parts += ["ORIGINAL COPY:", c.message]

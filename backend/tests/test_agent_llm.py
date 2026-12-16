@@ -55,3 +55,17 @@ def test_llm_skipped_when_not_allowed():
 def test_parse_json_object_handles_fences_and_prose():
     assert parse_json_object('```json\n{"a": 1}\n```') == {"a": 1}
     assert parse_json_object('Here you go: {"a": 2} hope it helps') == {"a": 2}
+
+
+def test_prompt_leaves_out_prices_when_the_offer_math_is_wrong():
+    from app.agents.campaign_qc.prompts import build_user_prompt
+    from app.agents.campaign_qc.rules import run_all_checks
+
+    broken = _broken_campaign()  # Rs. 2,000 with 25% off is set as Rs. 1,600
+    prompt = build_user_prompt(broken, run_all_checks(broken, TODAY))
+    assert '"final_price": null' in prompt and '"original_price": null' in prompt
+    assert "Do not state any price" in prompt
+
+    clean = CampaignInput(**example_campaigns(TODAY)[0]["campaign"])
+    prompt = build_user_prompt(clean, run_all_checks(clean, TODAY))
+    assert '"final_price": null' not in prompt and "Do not state any price" not in prompt

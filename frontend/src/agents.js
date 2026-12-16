@@ -18,8 +18,9 @@ export const AGENTS = [
   {
     id: "report-agent",
     name: "Report Agent",
-    status: "planned",
-    summary: "Answers plain-English questions with SQL over merchant data and sends scheduled reports.",
+    status: "live",
+    summary:
+      "Answers plain-English questions about merchant data with guarded, read-only SQL and builds the weekly merchant report for scheduled email.",
     replaces: "Pulling and formatting weekly merchant reports",
   },
   {

@@ -61,6 +61,14 @@ The agent is a LangGraph graph with three steps:
 
 If the LLM is not configured, rate-limited or fails, the agent still returns the rule results, and the run is logged as `degraded` in the Agent Console.
 
+If the offer's own prices do not match its discount (the price math check fails), the prices are left out of what the LLM sees, and it is told not to put any price in the corrected copy. Otherwise it would repeat the wrong price. Fix the prices in the offer settings first.
+
+**Tested with a real LLM** (Gemini `gemini-2.5-flash`, `LLM_REASONING_EFFORT=low`, 17 Dec 2026): each review took about 3 seconds. Both corrected copies were then run back through the rule checks:
+- **Clean WhatsApp offer:** passes all 11 checks.
+- **Broken SMS blast:** fixes every problem in the copy. The one failure left is the offer's price math, which only a person can fix.
+
+This test found two problems, both now fixed. The LLM repeated the broken example's wrong price (Rs. 1600). It also wrote "25 percent", which the discount check did not recognise until then.
+
 ## Adding a new rule
 
 1. Write a function in `backend/app/agents/campaign_qc/rules.py` that takes `(campaign, today)` and yields `CheckResult` objects.

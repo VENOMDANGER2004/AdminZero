@@ -68,13 +68,15 @@ class LLMClient:
 
         messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
         kwargs: dict[str, Any] = {"model": self.model, "messages": messages, "temperature": temperature}
+        extras: dict[str, Any] = {"response_format": {"type": "json_object"}}
+        if self.settings.llm_reasoning_effort.strip():
+            extras["reasoning_effort"] = self.settings.llm_reasoning_effort.strip()
         try:
             try:
-                resp = self._client.chat.completions.create(
-                    **kwargs, response_format={"type": "json_object"}
-                )
+                resp = self._client.chat.completions.create(**kwargs, **extras)
             except BadRequestError:
-                # Some providers or models do not support JSON mode; the prompt still asks for JSON.
+                # Some providers or models do not support JSON mode or reasoning_effort;
+                # the prompt still asks for JSON.
                 resp = self._client.chat.completions.create(**kwargs)
         except OpenAIError as exc:
             raise LLMError(f"LLM call failed: {type(exc).__name__}") from exc
