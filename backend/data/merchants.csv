@@ -1,0 +1,61 @@
+merchant_id,business_name,category,city,plan,onboarded_on,account_manager,owner_name,owner_email,loyalty_program,sms_campaigns,whatsapp_campaigns,feedback_forms,online_store,last_active_on
+M0001,Kesar Coffee Co,Cafe,Jaipur,Starter,2026-04-11,Rushil Saini,Saumya Mall,owner0001@example.in,1,0,0,0,1,2026-12-12
+M0002,Silver Studio,Fashion,Ahmedabad,Starter,2026-11-25,Rushil Saini,Nathaniel Sami,owner0002@example.in,1,0,0,1,0,2026-12-15
+M0003,Mango Mart,Grocery,Kochi,Starter,2025-07-16,Udant Dewan,Arunima Dugal,owner0003@example.in,1,0,0,1,0,2026-12-13
+M0004,Chandni Fresh Store,Grocery,Mumbai,Starter,2026-03-09,Viraj Tiwari,Gayathri Chaudry,owner0004@example.in,0,0,1,0,1,2026-12-15
+M0005,Chandni Bake House,Bakery,Chandigarh,Growth,2026-10-14,Gagan Sami,Lajita Chatterjee,owner0005@example.in,0,0,1,1,1,2026-12-15
+M0006,Saffron Mobile Hub,Electronics,Mumbai,Starter,2025-11-15,Rushil Saini,Hemangini Lalla,owner0006@example.in,0,1,1,0,0,2026-12-15
+M0007,Peak Beauty Lounge,Salon,Kolkata,Starter,2026-07-12,Aryan Maharaj,Tripti Yadav,owner0007@example.in,0,0,0,0,0,2026-12-15
+M0008,Aroma Boutique,Fashion,Chandigarh,Pro,2025-12-20,Udant Dewan,Kritika Brar,owner0008@example.in,1,0,1,1,1,2026-12-15
+M0009,Spice Patisserie,Bakery,Pune,Starter,2026-06-02,Udant Dewan,Janaki Handa,owner0009@example.in,0,0,1,1,1,2026-12-15
+M0010,Saffron Electronics,Electronics,Mumbai,Starter,2026-01-03,Ayushman Chander,Chakradev Kari,owner0010@example.in,1,1,0,1,1,2026-12-15
+M0011,Tulsi Electronics,Electronics,Pune,Growth,2025-07-28,Viraj Tiwari,Fariq Kaul,owner0011@example.in,1,0,1,1,1,2026-12-15
+M0012,Saffron Bake House,Bakery,Chandigarh,Growth,2026-11-01,Viraj Tiwari,Lajita Mall,owner0012@example.in,1,1,1,0,1,2026-12-15
+M0013,Golden Brew Bar,Cafe,Delhi,Growth,2026-08-01,Aryan Maharaj,Janya Gaba,owner0013@example.in,1,1,1,0,1,2026-12-15
+M0014,Aroma Bakers,Bakery,Hyderabad,Starter,2026-02-08,Udant Dewan,Isha Kadakia,owner0014@example.in,1,0,1,1,0,2026-12-15
+M0015,Silver Gym,Fitness,Hyderabad,Growth,2025-08-31,Udant Dewan,Ekbal Garg,owner0015@example.in,0,1,1,0,0,2026-12-06
+M0016,Peak Cafe,Cafe,Mumbai,Growth,2026-08-23,Rushil Saini,Nihal Shere,owner0016@example.in,1,1,1,1,0,2026-12-15
+M0017,Moti Digital,Electronics,Bengaluru,Growth,2025-12-29,Gagan Sami,Anamika Kanda,owner0017@example.in,0,1,1,1,0,2026-12-15
+M0018,Saffron Mart,Grocery,Ahmedabad,Pro,2026-04-02,Viraj Tiwari,Daksh Karnik,owner0018@example.in,1,1,1,1,1,2026-12-15
+M0019,Neel Thali House,Restaurant,Hyderabad,Pro,2026-07-27,Rushil Saini,Diya Rattan,owner0019@example.in,1,1,1,1,1,2026-12-15
+M0020,Sunrise Gym,Fitness,Delhi,Pro,2026-03-01,Rushil Saini,Dominic Kakar,owner0020@example.in,1,1,1,0,1,2026-12-15
+M0021,Green Bake House,Bakery,Mumbai,Growth,2025-08-30,Aryan Maharaj,Simon Tata,owner0021@example.in,0,0,1,1,1,2026-12-15
+M0022,Sunrise Electronics,Electronics,Ahmedabad,Growth,2025-12-18,Gagan Sami,Tara Dhar,owner0022@example.in,1,1,0,0,0,2026-12-15
+M0023,Green Brew Bar,Cafe,Chandigarh,Starter,2026-07-24,Rushil Saini,Liam Koshy,owner0023@example.in,1,1,0,1,0,2026-12-15
+M0024,Golden Mobile Hub,Electronics,Ahmedabad,Starter,2026-09-03,Rushil Saini,Priya Rastogi,owner0024@example.in,0,0,0,0,0,2026-12-15
+M0025,Mango Threads,Fashion,Delhi,Growth,2026-07-21,Aryan Maharaj,Theodore Devi,owner0025@example.in,0,0,0,0,0,2026-12-15
+M0026,Urban Kirana,Grocery,Ahmedabad,Starter,2025-12-19,Ayushman Chander,Gavin Batta,owner0026@example.in,0,0,0,0,1,2026-12-13
+M0027,Aroma Bake House,Bakery,Pune,Growth,2025-09-04,Gagan Sami,Michael Dutta,owner0027@example.in,0,0,0,1,1,2026-12-15
+M0028,Tulsi Mart,Grocery,Ahmedabad,Growth,2025-07-08,Ayushman Chander,Devansh Rajan,owner0028@example.in,1,1,1,1,1,2026-12-15
+M0029,Green Fresh Store,Grocery,Mumbai,Growth,2025-07-01,Gagan Sami,Upadhriti Wadhwa,owner0029@example.in,0,1,1,1,1,2026-12-15
+M0030,Spice Yoga Studio,Fitness,Kochi,Growth,2026-10-10,Ayushman Chander,Advay Contractor,owner0030@example.in,0,0,0,0,0,2026-12-13
+M0031,Moti Dhaba,Restaurant,Hyderabad,Growth,2025-07-13,Rushil Saini,Harini Choudhury,owner0031@example.in,1,0,1,0,1,2026-12-15
+M0032,Silver Patisserie,Bakery,Chandigarh,Growth,2025-12-05,Viraj Tiwari,Radhika Dugar,owner0032@example.in,0,1,1,0,0,2026-12-15
+M0033,Tulsi Gym,Fitness,Delhi,Growth,2025-07-20,Gagan Sami,Aarush Lall,owner0033@example.in,0,1,0,1,1,2026-12-15
+M0034,Royal Cafe,Cafe,Kochi,Starter,2026-01-16,Udant Dewan,Yashica Cherian,owner0034@example.in,0,0,0,1,1,2026-12-15
+M0035,Royal Bake House,Bakery,Delhi,Growth,2025-10-25,Ayushman Chander,Yashica Issac,owner0035@example.in,0,0,0,1,1,2026-12-15
+M0036,Golden Fitness,Fitness,Kolkata,Starter,2026-05-31,Gagan Sami,Kashvi Edwin,owner0036@example.in,0,1,1,0,0,2026-12-15
+M0037,Spice Gym,Fitness,Mumbai,Growth,2026-07-18,Aryan Maharaj,Ekiya Suresh,owner0037@example.in,0,1,0,0,0,2026-12-15
+M0038,Chandni Salon,Salon,Kochi,Starter,2025-11-24,Udant Dewan,Isaac Patil,owner0038@example.in,1,0,1,0,1,2026-12-15
+M0039,Chandni Coffee Co,Cafe,Bengaluru,Growth,2025-10-23,Gagan Sami,Wriddhish Bhardwaj,owner0039@example.in,1,1,1,1,1,2026-12-15
+M0040,Tulsi Boutique,Fashion,Kochi,Starter,2026-10-06,Gagan Sami,Farhan Chada,owner0040@example.in,0,1,1,0,0,2026-12-15
+M0041,Golden Beauty Lounge,Salon,Kolkata,Pro,2026-07-21,Aryan Maharaj,Ekapad Walia,owner0041@example.in,1,1,1,1,1,2026-12-15
+M0042,Green Bakers,Bakery,Kochi,Starter,2025-08-11,Ayushman Chander,Kabir Soman,owner0042@example.in,0,1,0,0,0,2026-12-15
+M0043,Sunrise Yoga Studio,Fitness,Delhi,Starter,2026-04-18,Aryan Maharaj,Alka Wable,owner0043@example.in,0,0,0,0,1,2026-12-11
+M0044,Coastal Fresh Store,Grocery,Kolkata,Starter,2026-03-29,Rushil Saini,Siddharth Zacharia,owner0044@example.in,1,0,1,1,1,2026-12-15
+M0045,Coastal Salon,Salon,Ahmedabad,Starter,2026-02-10,Udant Dewan,Devika Rastogi,owner0045@example.in,1,1,0,0,0,2026-12-15
+M0046,Silver Unisex Salon,Salon,Mumbai,Starter,2025-08-19,Aryan Maharaj,Raksha Varughese,owner0046@example.in,1,0,1,1,0,2026-12-15
+M0047,Golden Yoga Studio,Fitness,Hyderabad,Growth,2026-06-28,Gagan Sami,Jai Kota,owner0047@example.in,0,1,1,1,1,2026-12-15
+M0048,Heritage Kirana,Grocery,Mumbai,Pro,2026-01-04,Ayushman Chander,Devansh Nigam,owner0048@example.in,1,0,0,0,1,2026-12-15
+M0049,Mango Brew Bar,Cafe,Delhi,Starter,2026-10-15,Rushil Saini,Victor Kannan,owner0049@example.in,1,0,0,1,0,2026-12-15
+M0050,Saffron Threads,Fashion,Bengaluru,Starter,2025-08-08,Ayushman Chander,Ekavir Bhargava,owner0050@example.in,0,1,1,1,0,2026-12-15
+M0051,Aroma Yoga Studio,Fitness,Chandigarh,Starter,2026-02-05,Viraj Tiwari,Ekansh Balay,owner0051@example.in,0,0,0,0,0,2026-12-15
+M0052,Sunrise Studio,Fashion,Kolkata,Starter,2025-07-02,Ayushman Chander,Ekavir Varkey,owner0052@example.in,1,1,0,1,1,2026-12-15
+M0053,Heritage Unisex Salon,Salon,Pune,Growth,2025-12-27,Aryan Maharaj,Arya Sunder,owner0053@example.in,1,1,1,0,0,2026-12-15
+M0054,Desi Unisex Salon,Salon,Kolkata,Starter,2025-09-19,Aryan Maharaj,Kevin Solanki,owner0054@example.in,0,0,1,1,1,2026-12-03
+M0055,Coastal Cafe,Cafe,Kolkata,Starter,2025-11-12,Rushil Saini,Urvashi Ray,owner0055@example.in,1,1,0,0,1,2026-12-15
+M0056,Saffron Gym,Fitness,Bengaluru,Growth,2026-07-27,Udant Dewan,Girindra Chatterjee,owner0056@example.in,0,0,1,0,0,2026-12-15
+M0057,Lotus Gym,Fitness,Delhi,Pro,2026-09-26,Aryan Maharaj,Irya Sampath,owner0057@example.in,0,1,1,1,1,2026-12-14
+M0058,Moti Bakers,Bakery,Pune,Starter,2026-11-09,Rushil Saini,Unni Bhagat,owner0058@example.in,1,0,0,1,0,2026-12-15
+M0059,Saffron Fresh Store,Grocery,Hyderabad,Growth,2025-12-26,Rushil Saini,Darsh Rau,owner0059@example.in,0,0,1,1,0,2026-12-15
+M0060,Aroma Threads,Fashion,Kolkata,Starter,2025-08-23,Udant Dewan,Ikbal Kothari,owner0060@example.in,0,0,0,1,0,2026-12-15

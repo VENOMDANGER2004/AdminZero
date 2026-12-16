@@ -1,0 +1,29 @@
+# Runs the backend and a local n8n (for scheduled reports and approval flows).
+#   docker compose up --build
+# Backend: http://localhost:8000/docs   n8n: http://localhost:5678
+services:
+  backend:
+    build: ./backend
+    env_file:
+      - path: ./backend/.env
+        required: false
+    environment:
+      DATABASE_PATH: /data/adminzero.db
+    ports:
+      - "8000:8000"
+    volumes:
+      - backend-data:/data
+
+  n8n:
+    image: docker.n8n.io/n8nio/n8n
+    environment:
+      GENERIC_TIMEZONE: Asia/Kolkata
+      TZ: Asia/Kolkata
+    ports:
+      - "5678:5678"
+    volumes:
+      - n8n-data:/home/node/.n8n
+
+volumes:
+  backend-data:
+  n8n-data:
