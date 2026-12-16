@@ -155,6 +155,7 @@ def test_weekly_report(store):
 def test_rules_only_mode_uses_saved_reports(store):
     result = ReportAgent(NoLLM(), store).run("top 5 merchants in Mumbai this week")
     assert result["source"] == "saved_report" and result["report_id"] == "top_merchants"
+    assert result["closest_match"] is True and any("Closest saved report" in n for n in result["notes"])
     assert len(result["rows"]) == 5 and all(r[2] == "Mumbai" for r in result["rows"])
     assert result["llm_used"] is False
 
@@ -194,7 +195,7 @@ def test_destructive_sql_twice_falls_back_to_saved_report(store):
     fake = FakeLLM({"title": "x", "sql": "DROP TABLE merchants"}, {"title": "x", "sql": "DELETE FROM merchants"})
     result = ReportAgent(fake, store).run("Which merchants are declining?")
     assert result["source"] == "saved_report" and result["report_id"] == "declining_merchants"
-    assert result["llm_failed"] is True
+    assert result["llm_failed"] is True and result["closest_match"] is True
     assert store.query("SELECT COUNT(*) FROM merchants").rows == [[60]]
 
 
@@ -202,6 +203,13 @@ def test_llm_error_falls_back_to_saved_report(store):
     result = ReportAgent(FakeLLM(LLMError("LLM call failed: RateLimitError")), store).run("How did we do last week?")
     assert result["source"] == "saved_report" and result["llm_failed"] is True
     assert any("RateLimitError" in n for n in result["notes"])
+    assert not any("was used instead" in n for n in result["notes"])
+
+
+def test_llm_error_with_no_matching_report_says_so(store):
+    result = ReportAgent(FakeLLM(LLMError("LLM call failed: APITimeoutError")), store).run("Tell me a joke")
+    assert result["source"] == "no_match"
+    assert result["notes"] == ["The LLM could not write a query (LLM call failed: APITimeoutError)."]
 
 
 def test_llm_declines_unanswerable_question(store):
@@ -237,10 +245,10 @@ def test_api_catalog_ask_weekly_and_console(client):
     answer = client.post("/api/agents/report-agent/ask", json={"question": "GMV by city this month"}).json()
     assert answer["source"] == "saved_report" and answer["report_id"] == "gmv_by_city"
     assert answer["row_count"] == 10 and answer["chart"]["label"] == "city"
-    assert any("Rules-only mode" in n for n in answer["notes"])
+    assert any("Rules-only mode" in n for n in answer["notes"]) and answer["closest_match"] is True
 
     saved = client.post("/api/agents/report-agent/ask", json={"report_id": "feature_adoption"}).json()
-    assert saved["title"] == "Feature adoption by plan" and saved["notes"] == []
+    assert saved["title"] == "Feature adoption by plan" and saved["notes"] == [] and not saved["closest_match"]
 
     nothing = client.post("/api/agents/report-agent/ask", json={"question": "tell me a joke"}).json()
     assert nothing["source"] == "no_match" and len(nothing["suggestions"]) == len(SAVED_REPORTS)

@@ -36,6 +36,15 @@ def test_discount_mismatch_fails():
     assert "30%" in checks["discount_match"].detail
 
 
+def test_discount_spelled_out_as_percent_counts():
+    for words in ("20 percent off", "20 per cent off", "Get 20 percent"):
+        checks = _checks(message=f"Kesar Kitchen: {words} all thalis, now Rs. 400. Use code KESAR20. "
+                         "Valid till 27 Dec. T&C apply. Reply STOP to opt out.")
+        assert checks["discount_match"].status == "pass", (words, checks["discount_match"].detail)
+    checks = _checks(message="Kesar Kitchen: 30 percent off, code KESAR20, till 27 Dec. T&C apply. Reply STOP.")
+    assert checks["discount_match"].status == "fail" and "30%" in checks["discount_match"].detail
+
+
 def test_price_math_fails_with_expected_price():
     checks = _checks(final_price=450)
     assert checks["price_math"].status == "fail"

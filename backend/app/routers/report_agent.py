@@ -51,8 +51,8 @@ def ask(body: ReportRequest, request: Request) -> ReportResult:
             client_ip = request.client.host if request.client else "unknown"
             if not state.rate_limiter.allow(client_ip):
                 allow_llm = False
-                notes.append("Demo limit reached for LLM questions, so a saved report was matched instead. "
-                             "Try again later.")
+                notes.append("Demo limit reached for LLM questions, so the question was matched to a saved "
+                             "report instead. Try again later.")
 
         result = state.report_agent.run(body.question, body.report_id, allow_llm=allow_llm)
         notes += result.get("notes", [])
@@ -71,6 +71,7 @@ def ask(body: ReportRequest, request: Request) -> ReportResult:
             question=body.question,
             source=result["source"],
             report_id=result.get("report_id") if result["source"] == "saved_report" else None,
+            closest_match=result["source"] == "saved_report" and result.get("closest_match", False),
             title=result.get("title", "Report"),
             summary=result.get("summary", ""),
             period=result.get("period"),

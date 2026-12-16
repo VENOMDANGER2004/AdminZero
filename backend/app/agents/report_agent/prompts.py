@@ -52,7 +52,8 @@ SUMMARY_SYSTEM_PROMPT = """You summarise query results for a merchant-operations
 Write 2 to 4 plain sentences that answer the question directly, leading with the most important finding.
 Hard rules:
 - Use ONLY numbers that appear in the rows given to you. Do not estimate, extrapolate or invent figures.
-- If the rows shown are only part of the result, say "of the rows shown" rather than implying a total.
+- Only if the RESULT line says some rows are not shown, say "of the rows shown" rather than implying a total.
+  When it says all rows are shown, do not say "of the rows shown".
 - Write money in rupees with the ₹ sign and Indian digit grouping (₹12,34,567).
 - If the result is empty, say that nothing matched.
 - Do not describe the SQL.
@@ -63,9 +64,13 @@ Reply with ONLY a JSON object: {"summary": "..."}"""
 def build_summary_prompt(question: str, columns: list[str], rows: list[list[Any]], row_count: int,
                          truncated: bool, max_rows: int = 30) -> str:
     shown = rows[:max_rows]
-    note = f"{row_count} rows" + (" (more rows exist but were not returned)" if truncated else "")
+    note = f"{row_count} row{'s' if row_count != 1 else ''}"
+    if truncated:
+        note += "; more rows exist but were not returned"
     if len(shown) < len(rows):
-        note += f"; the first {len(shown)} are shown"
+        note += f"; only the first {len(shown)} are shown"
+    if not truncated and len(shown) == len(rows):
+        note += "; all rows are shown"
     return "\n".join([
         f"QUESTION: {question}",
         f"RESULT: {note}",

@@ -30,6 +30,7 @@ MAX_SQL_ATTEMPTS = 2
 class ReportState(TypedDict, total=False):
     question: str | None
     report_id: str | None
+    closest_match: bool
     allow_llm: bool
     source: str
     title: str
@@ -95,7 +96,7 @@ class ReportAgent:
     def _match_saved(self, state: ReportState) -> dict[str, Any]:
         report, _score = match_report(state.get("question") or "")
         if report:
-            return {"report_id": report.id, "next": "run_saved"}
+            return {"report_id": report.id, "closest_match": True, "next": "run_saved"}
         return {
             "source": "no_match", "title": "No matching report",
             "summary": "No saved report matches this question. Pick one of the saved reports, "
@@ -109,6 +110,8 @@ class ReportAgent:
         if report is None:
             return {"source": "no_match", "title": "Unknown report", "summary": "There is no saved report with that id.",
                     "suggestions": suggestions(), "notes": notes}
+        if state.get("closest_match"):
+            notes.append(f'Closest saved report: "{report.title}". It may not answer your exact question.')
         info = self.store.info
         if state.get("question"):
             params, extra = extract_params(state["question"], report, info)
@@ -138,7 +141,7 @@ class ReportAgent:
                 temperature=0.0,
             )
         except LLMError as exc:
-            notes.append(f"The LLM could not write a query ({exc}), so a saved report was used instead.")
+            notes.append(f"The LLM could not write a query ({exc}).")
             return {"notes": notes, "llm_failed": True, "next": "match_saved"}
 
         tokens_in, tokens_out = tokens_in + resp.tokens_in, tokens_out + resp.tokens_out
@@ -160,7 +163,7 @@ class ReportAgent:
             if state.get("sql_attempts", 0) < MAX_SQL_ATTEMPTS:
                 notes.append(f"The first query was refused or failed ({exc}), so the LLM was asked to fix it.")
                 return {"last_error": str(exc), "notes": notes, "next": "write_sql"}
-            notes.append(f"The LLM's query failed twice ({exc}), so a saved report was used instead.")
+            notes.append(f"The LLM's query failed twice ({exc}).")
             return {"last_error": str(exc), "notes": notes, "llm_failed": True, "sql": None, "next": "match_saved"}
         return {"columns": result.columns, "rows": result.rows, "truncated": result.truncated,
                 "source": "llm_sql", "next": "summarize"}
@@ -207,7 +210,7 @@ class ReportAgent:
     # ----------------------------------------------------------------- entry point
     def run(self, question: str | None = None, report_id: str | None = None, allow_llm: bool = True) -> ReportState:
         initial: ReportState = {
-            "question": question, "report_id": report_id, "allow_llm": allow_llm,
+            "question": question, "report_id": report_id, "closest_match": False, "allow_llm": allow_llm,
             "notes": [], "suggestions": [], "llm_used": False, "llm_failed": False,
             "tokens_in": 0, "tokens_out": 0, "sql_attempts": 0, "sql": None, "last_error": None,
             "columns": [], "rows": [], "truncated": False, "chart": None, "period": None,

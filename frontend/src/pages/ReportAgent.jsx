@@ -246,7 +246,9 @@ export default function ReportAgent() {
             <div>
               <h2 className="report-title">{result.title}</h2>
               <div className="small muted">
-                <span className={`pill source ${result.source}`}>{SOURCE[result.source]}</span>
+                <span className={`pill source ${result.closest_match ? "closest" : result.source}`}>
+                  {result.closest_match ? "Closest saved report" : SOURCE[result.source]}
+                </span>
                 {result.period && <> · {result.period}</>} · run {result.run_id}
               </div>
             </div>

@@ -16,8 +16,11 @@ class Settings(BaseSettings):
     # With no key, agents run their rule-based steps only ("rules-only mode").
     llm_api_key: str = ""
     llm_base_url: str = "https://generativelanguage.googleapis.com/v1beta/openai/"
-    llm_model: str = "gemini-3.8-flash"
+    llm_model: str = "gemini-2.5-flash"
     llm_timeout_s: float = 30.0
+    # Optional: "low", "medium" or "high" for models that think before answering (Gemini, OpenAI o-series).
+    # "low" keeps Gemini Flash fast enough for interactive use. Empty = provider default.
+    llm_reasoning_effort: str = ""
 
     database_path: str = "adminzero.db"
     # Report Agent: read-only copy of data/merchants.csv and data/daily_metrics.csv, rebuilt at startup.

@@ -36,6 +36,7 @@ class ReportResult(BaseModel):
     question: str | None
     source: Source
     report_id: str | None = None
+    closest_match: bool = False
     title: str
     summary: str
     period: str | None = None
