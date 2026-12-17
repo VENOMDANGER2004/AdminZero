@@ -1,0 +1,52 @@
+/* Tailwind v4 + daisyUI 5, with one custom theme ("ledger") that carries the AdminZero palette.
+   styles.css adds the site's own layout and signature pieces in the base and components layers,
+   so daisyUI components and Tailwind utilities still work on top of it. */
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+@import "./styles.css";
+
+@plugin "daisyui" {
+  themes: ledger --default;
+}
+
+@plugin "daisyui/theme" {
+  name: "ledger";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+  --color-base-100: #fffdf8;
+  --color-base-200: #f4f1ea;
+  --color-base-300: #e4ded2;
+  --color-base-content: #1b1d21;
+  --color-primary: #1b1d21;
+  --color-primary-content: #f4f1ea;
+  --color-secondary: #3e6a8a;
+  --color-secondary-content: #ffffff;
+  --color-accent: #b8441a;
+  --color-accent-content: #ffffff;
+  --color-neutral: #3a3d43;
+  --color-neutral-content: #f4f1ea;
+  --color-info: #3e6a8a;
+  --color-info-content: #ffffff;
+  --color-success: #2d6a4f;
+  --color-success-content: #ffffff;
+  --color-warning: #855600;
+  --color-warning-content: #ffffff;
+  --color-error: #b3261e;
+  --color-error-content: #ffffff;
+  --radius-selector: 0.125rem;
+  --radius-field: 0.1875rem;
+  --radius-box: 0.1875rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme {
+  --font-sans: "Inter Tight", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", Consolas, "Cascadia Mono", monospace;
+}
+

@@ -1,0 +1,8 @@
+# Kept out of CLI uploads. Git-based deploys already skip these through .gitignore.
+**/.env
+**/.env.local
+backend/.venv
+**/node_modules
+**/__pycache__
+**/*.db
+.claude

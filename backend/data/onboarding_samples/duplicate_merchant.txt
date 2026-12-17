@@ -1,0 +1,17 @@
+MERCHANT SIGNUP FORM
+
+Business name: Peak Cafe
+Owner name: Kavya Rao
+Category: Cafe
+Phone: 99300 11223
+Email: kavya@example.in
+Address: 22, Hill Road, Bandra West
+City: Mumbai
+PIN code: 400050
+GSTIN: 27AAPCP7310Q1ZO
+FSSAI licence: 11522034000561
+
+MENU / PRICE LIST
+Cappuccino - Rs. 180
+Cold Brew - Rs. 220
+Avocado Toast - Rs. 320

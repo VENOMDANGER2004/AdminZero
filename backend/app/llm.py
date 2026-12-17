@@ -61,12 +61,19 @@ class LLMClient:
     def model(self) -> str:
         return self.settings.llm_model
 
-    def chat_json(self, system: str, user: str, temperature: float = 0.2) -> LLMResponse:
+    def chat_json(self, system: str, user: str, temperature: float = 0.2,
+                  images: list[str] | None = None) -> LLMResponse:
+        """Ask for a JSON object. `images` are data URLs (data:image/png;base64,...) for vision models."""
         if not self._client:
             raise LLMError("LLM is not configured (set LLM_API_KEY)")
         from openai import BadRequestError, OpenAIError
 
-        messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
+        content: Any = user
+        if images:
+            content = [{"type": "text", "text": user}] + [
+                {"type": "image_url", "image_url": {"url": url}} for url in images
+            ]
+        messages = [{"role": "system", "content": system}, {"role": "user", "content": content}]
         kwargs: dict[str, Any] = {"model": self.model, "messages": messages, "temperature": temperature}
         extras: dict[str, Any] = {"response_format": {"type": "json_object"}}
         if self.settings.llm_reasoning_effort.strip():

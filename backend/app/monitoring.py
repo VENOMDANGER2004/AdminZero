@@ -3,15 +3,31 @@
 from __future__ import annotations
 
 import logging
+import os
 import time
 import uuid
 from collections import defaultdict, deque
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
-from typing import Iterator
+from typing import Any, Iterator
 
 from . import db
+
+
+def client_ip(request: Any) -> str:
+    """The visitor's IP, for the demo rate limiter.
+
+    Behind Vercel's proxy, request.client is the proxy itself, so every visitor would share one limit.
+    Vercel sets x-real-ip and x-forwarded-for and overwrites any value a visitor sends, so they are
+    trusted there. Anywhere else these headers could be forged, so the socket address is used.
+    """
+    if os.environ.get("VERCEL"):
+        forwarded = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+        real = request.headers.get("x-real-ip", "").strip() or forwarded
+        if real:
+            return real
+    return request.client.host if request.client else "unknown"
 
 log = logging.getLogger("adminzero.runs")
 

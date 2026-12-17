@@ -11,7 +11,7 @@ from ..agents.report_agent import ReportRequest, ReportResult
 from ..agents.report_agent.data import MAX_ROWS
 from ..agents.report_agent.reports import SAVED_REPORTS
 from ..agents.report_agent.weekly import build_weekly_report
-from ..monitoring import track_run
+from ..monitoring import client_ip, track_run
 
 router = APIRouter(prefix="/api/agents/report-agent", tags=["Report Agent"])
 
@@ -48,8 +48,8 @@ def ask(body: ReportRequest, request: Request) -> ReportResult:
             notes.append("Rules-only mode: questions are matched to saved reports. "
                          "Add LLM_API_KEY to the backend .env to ask anything.")
         if allow_llm and not body.report_id:
-            client_ip = request.client.host if request.client else "unknown"
-            if not state.rate_limiter.allow(client_ip):
+            ip = client_ip(request)
+            if not state.rate_limiter.allow(ip):
                 allow_llm = False
                 notes.append("Demo limit reached for LLM questions, so the question was matched to a saved "
                              "report instead. Try again later.")

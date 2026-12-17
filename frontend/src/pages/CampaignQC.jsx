@@ -1,6 +1,10 @@
+import { motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { api } from "../api.js";
+import { AgentHeader, Tabs, Verdict } from "../components.jsx";
+import { ENTER } from "../motion.js";
 import { smsSegments } from "../sms.js";
+import BannerCheck from "./BannerCheck.jsx";
 
 const EMPTY = {
   merchant_name: "",
@@ -54,7 +58,7 @@ function CopyButton({ text }) {
   return (
     <button
       type="button"
-      className="btn small"
+      className="btn btn-sm btn-outline"
       onClick={() => navigator.clipboard.writeText(text).then(() => {
         setDone(true);
         setTimeout(() => setDone(false), 1500);
@@ -69,6 +73,7 @@ export default function CampaignQC() {
   const [form, setForm] = useState(EMPTY);
   const [examples, setExamples] = useState([]);
   const [report, setReport] = useState(null);
+  const [tab, setTab] = useState("copy");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -111,14 +116,26 @@ export default function CampaignQC() {
 
   return (
     <div className="page">
-      <header className="page-head">
-        <h1>Campaign QC Agent</h1>
-        <p className="lead">
-          Paste a merchant campaign and its offer settings. The agent checks discount math, dates, promo codes,
-          links, SMS length and compliance with rule tools, then an LLM reviews the language and rewrites the copy
-          using only the facts in the offer settings.
-        </p>
-      </header>
+      <AgentHeader id="campaign-qc">
+        Paste a merchant campaign and its offer settings, or upload a banner image. Rule tools check discount
+        math, dates, promo codes, links, SMS length and compliance; an LLM reviews the language and rewrites the
+        copy using only the facts in the offer settings.
+      </AgentHeader>
+
+      <Tabs
+        label="What to check"
+        value={tab}
+        onChange={setTab}
+        options={[
+          { id: "copy", text: "Campaign copy" },
+          { id: "banner", text: "Banner image" },
+        ]}
+      />
+
+      {tab === "banner" ? (
+        <BannerCheck />
+      ) : (
+        <>
 
       {examples.length > 0 && (
         <div className="examples">
@@ -126,7 +143,7 @@ export default function CampaignQC() {
           {examples.map((ex) => (
             <button
               key={ex.label}
-              className="btn small"
+              className="btn btn-sm btn-outline"
               title={ex.description}
               onClick={() => {
                 setForm(fromExample(ex.campaign));
@@ -212,14 +229,16 @@ export default function CampaignQC() {
               <input type="date" value={form.end_date} onChange={set("end_date")} />
             </label>
           </div>
-          <label className="check">
-            <input type="checkbox" checked={form.run_llm_review} onChange={set("run_llm_review")} />
-            Run LLM language review and rewrite
-          </label>
-          <button className="btn primary" type="submit" disabled={loading}>
-            {loading ? "Checking…" : "Run QC"}
-          </button>
-          {error && <p className="error">{error}</p>}
+          <div className="flex flex-wrap items-center gap-4">
+            <label className="check">
+              <input type="checkbox" className="toggle toggle-sm toggle-accent" checked={form.run_llm_review} onChange={set("run_llm_review")} />
+              Run LLM language review and rewrite
+            </label>
+            <button className="btn btn-primary" type="submit" disabled={loading}>
+              {loading ? "Checking…" : "Run QC"}
+            </button>
+          </div>
+          {error && <p className="alert alert-error alert-soft mt-3" role="alert">{error}</p>}
         </form>
 
         <section className="panel results">
@@ -231,23 +250,19 @@ export default function CampaignQC() {
           )}
           {loading && <p className="muted">Running checks…</p>}
           {report && (
-            <>
-              <div className={`verdict ${report.verdict}`}>
-                <div>
-                  <div className="verdict-label">{VERDICT[report.verdict].label}</div>
-                  <div className="small">{VERDICT[report.verdict].text}</div>
-                </div>
+            <motion.div key={report.run_id} {...ENTER}>
+              <Verdict kind={report.verdict} label={VERDICT[report.verdict].label} detail={VERDICT[report.verdict].text}>
                 <div className="score">
                   {report.score}
                   <span>/100</span>
                 </div>
-              </div>
+              </Verdict>
               <p className="small muted">
                 {report.counts.fail} failed · {report.counts.warn} warnings · {report.counts.pass} passed · run{" "}
                 {report.run_id}
               </p>
               {report.notes.map((n) => (
-                <p key={n} className="note">{n}</p>
+                <p key={n} className="alert alert-soft text-sm my-2">{n}</p>
               ))}
 
               <ul className="checks">
@@ -287,7 +302,7 @@ export default function CampaignQC() {
                         <strong>Suggested copy</strong>
                         <div>
                           <CopyButton text={report.llm_review.suggested_copy} />
-                          <button className="btn small" type="button" onClick={useSuggestion}>
+                          <button className="btn btn-sm btn-outline" type="button" onClick={useSuggestion}>
                             Use this copy
                           </button>
                         </div>
@@ -297,10 +312,12 @@ export default function CampaignQC() {
                   )}
                 </div>
               )}
-            </>
+            </motion.div>
           )}
         </section>
       </div>
+        </>
+      )}
     </div>
   );
 }

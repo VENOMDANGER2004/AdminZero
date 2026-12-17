@@ -1,0 +1,8 @@
+# Runtime packages for the Vercel function (api/index.py). For local development and tests use
+# backend/requirements.txt, which adds uvicorn, faker and pytest.
+fastapi>=0.115
+pydantic>=2.7
+pydantic-settings>=2.3
+langgraph>=1.0
+openai>=1.50
+httpx>=0.27

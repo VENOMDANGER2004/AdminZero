@@ -30,6 +30,7 @@ def stats(request: Request) -> dict:
         "agents": per_agent,
         "campaign_qc_verdicts": db.outcome_counts(path, "campaign-qc"),
         "report_agent_outcomes": db.outcome_counts(path, "report-agent"),
+        "outcomes": {a["agent"]: db.outcome_counts(path, a["agent"]) for a in per_agent},
     }
 
 

@@ -1,0 +1,19 @@
+MERCHANT SIGNUP FORM
+
+Business name: Chai Tapri Express
+Owner name: Arjun Kale
+Category: Cafe
+Phone: 98765 4321
+Email: arjun.kale@example
+Address: Shop 3, Station Road, Dadar West
+City: Mumbai
+PIN code: 380015
+GSTIN: 24AAGCC5521M1ZK
+FSSAI licence: 
+
+MENU / PRICE LIST
+Cutting Chai - Rs. 20
+Masala Chai - Rs. 30
+Bun Maska
+Vada Pav - Rs. 25
+Cutting Chai - Rs. 20

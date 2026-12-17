@@ -1,0 +1,633 @@
+{
+  "sheetsById": {
+    "Agent flow": {
+      "staticOverrides": {
+        "byObject": {}
+      },
+      "sequence": {
+        "type": "PositionalSequence",
+        "length": 4,
+        "subUnitsPerUnit": 30,
+        "tracksByObject": {
+          "Ticket": {
+            "trackIdByPropPath": {
+              "[\"x\"]": "Ticket-x",
+              "[\"tilt\"]": "Ticket-tilt"
+            },
+            "trackData": {
+              "Ticket-x": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Ticket:[\"x\"]",
+                "keyframes": [
+                  {
+                    "id": "k1",
+                    "position": 0,
+                    "value": 0,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "k2",
+                    "position": 0.35,
+                    "value": 0,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "k3",
+                    "position": 1,
+                    "value": 1,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "k4",
+                    "position": 1.35,
+                    "value": 1,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "k5",
+                    "position": 2,
+                    "value": 2,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "k6",
+                    "position": 2.35,
+                    "value": 2,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "k7",
+                    "position": 3,
+                    "value": 3,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "k8",
+                    "position": 4,
+                    "value": 3,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": false,
+                    "type": "bezier"
+                  }
+                ]
+              },
+              "Ticket-tilt": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Ticket:[\"tilt\"]",
+                "keyframes": [
+                  {
+                    "id": "k9",
+                    "position": 0,
+                    "value": 0,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "k10",
+                    "position": 0.35,
+                    "value": 0,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "k11",
+                    "position": 0.7,
+                    "value": -1.5,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "k12",
+                    "position": 1,
+                    "value": 0,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "k13",
+                    "position": 1.35,
+                    "value": 0,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "k14",
+                    "position": 1.7,
+                    "value": -1.5,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "k15",
+                    "position": 2,
+                    "value": 0,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "k16",
+                    "position": 2.35,
+                    "value": 0,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "k17",
+                    "position": 2.7,
+                    "value": -1.5,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "k18",
+                    "position": 3,
+                    "value": 0,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": false,
+                    "type": "bezier"
+                  }
+                ]
+              }
+            }
+          },
+          "Draft": {
+            "trackIdByPropPath": {
+              "[\"opacity\"]": "Draft-opacity"
+            },
+            "trackData": {
+              "Draft-opacity": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Draft:[\"opacity\"]",
+                "keyframes": [
+                  {
+                    "id": "k19",
+                    "position": 0,
+                    "value": 1,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "k20",
+                    "position": 1.9,
+                    "value": 1,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "k21",
+                    "position": 2.2,
+                    "value": 0,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": false,
+                    "type": "bezier"
+                  }
+                ]
+              }
+            }
+          },
+          "Flags": {
+            "trackIdByPropPath": {
+              "[\"opacity\"]": "Flags-opacity",
+              "[\"y\"]": "Flags-y"
+            },
+            "trackData": {
+              "Flags-opacity": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Flags:[\"opacity\"]",
+                "keyframes": [
+                  {
+                    "id": "k22",
+                    "position": 0,
+                    "value": 0,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "k23",
+                    "position": 0.85,
+                    "value": 0,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "k24",
+                    "position": 1.15,
+                    "value": 1,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "k25",
+                    "position": 1.9,
+                    "value": 1,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "k26",
+                    "position": 2.15,
+                    "value": 0,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": false,
+                    "type": "bezier"
+                  }
+                ]
+              },
+              "Flags-y": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Flags:[\"y\"]",
+                "keyframes": [
+                  {
+                    "id": "k27",
+                    "position": 0.85,
+                    "value": 10,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "k28",
+                    "position": 1.15,
+                    "value": 0,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": false,
+                    "type": "bezier"
+                  }
+                ]
+              }
+            }
+          },
+          "Rewrite": {
+            "trackIdByPropPath": {
+              "[\"opacity\"]": "Rewrite-opacity",
+              "[\"y\"]": "Rewrite-y"
+            },
+            "trackData": {
+              "Rewrite-opacity": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Rewrite:[\"opacity\"]",
+                "keyframes": [
+                  {
+                    "id": "k29",
+                    "position": 0,
+                    "value": 0,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "k30",
+                    "position": 2,
+                    "value": 0,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "k31",
+                    "position": 2.3,
+                    "value": 1,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "k32",
+                    "position": 4,
+                    "value": 1,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": false,
+                    "type": "bezier"
+                  }
+                ]
+              },
+              "Rewrite-y": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Rewrite:[\"y\"]",
+                "keyframes": [
+                  {
+                    "id": "k33",
+                    "position": 2,
+                    "value": 10,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "k34",
+                    "position": 2.3,
+                    "value": 0,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": false,
+                    "type": "bezier"
+                  }
+                ]
+              }
+            }
+          },
+          "Stamp": {
+            "trackIdByPropPath": {
+              "[\"opacity\"]": "Stamp-opacity",
+              "[\"scale\"]": "Stamp-scale"
+            },
+            "trackData": {
+              "Stamp-opacity": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Stamp:[\"opacity\"]",
+                "keyframes": [
+                  {
+                    "id": "k35",
+                    "position": 0,
+                    "value": 0,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "k36",
+                    "position": 3,
+                    "value": 0,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "k37",
+                    "position": 3.25,
+                    "value": 1,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "k38",
+                    "position": 4,
+                    "value": 1,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": false,
+                    "type": "bezier"
+                  }
+                ]
+              },
+              "Stamp-scale": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Stamp:[\"scale\"]",
+                "keyframes": [
+                  {
+                    "id": "k39",
+                    "position": 3,
+                    "value": 1.4,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": true,
+                    "type": "bezier"
+                  },
+                  {
+                    "id": "k40",
+                    "position": 3.25,
+                    "value": 1,
+                    "handles": [
+                      0.5,
+                      1,
+                      0.5,
+                      0
+                    ],
+                    "connectedRight": false,
+                    "type": "bezier"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitionVersion": "0.4.0",
+  "revisionHistory": [
+    "adminzero-flow-1"
+  ]
+}

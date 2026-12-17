@@ -79,3 +79,22 @@ def example_campaigns(today: date | None = None) -> list[dict[str, Any]]:
             },
         },
     ]
+
+
+BANNER_SAMPLES = {
+    "good_banner": ("Good banner", "Matches its offer settings: 20% off, Rs. 500 to Rs. 400, code KESAR20, this weekend."),
+    "bad_banner": ("Broken banner", "Says 30% off and code FIT20, but the offer is 25% with code FIT25, and it promises results."),
+}
+
+
+def banner_settings(sample_id: str, today: date | None = None) -> dict[str, Any]:
+    """Offer settings that go with each sample banner. The good banner runs this coming weekend."""
+    t = today or date.today()
+    saturday = t + timedelta(days=(5 - t.weekday()) % 7)
+    if sample_id == "good_banner":
+        return {"merchant_name": "Kesar Kitchen", "discount_type": "percent", "discount_value": 20,
+                "original_price": 500, "final_price": 400, "promo_code": "KESAR20",
+                "start_date": saturday.isoformat(), "end_date": (saturday + timedelta(days=1)).isoformat()}
+    return {"merchant_name": "PeakFit Supplements", "discount_type": "percent", "discount_value": 25,
+            "original_price": 2000, "final_price": 1600, "promo_code": "FIT25",
+            "start_date": t.isoformat(), "end_date": (t + timedelta(days=7)).isoformat()}
