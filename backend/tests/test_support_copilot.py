@@ -61,6 +61,11 @@ def test_retrieval_finds_the_right_section(index, question, section):
 @pytest.mark.parametrize("question, team", [
     ("I will send a legal notice", "Legal"),
     ("Someone logged into my account", "Risk & Security"),
+    ("Someone changed my bank account and password, I did not do it", "Risk & Security"),
+    ("A refund went out that we never approved", "Risk & Security"),
+    ("My settlement account was changed without my permission", "Risk & Security"),
+    ("I think my account is compromised", "Risk & Security"),
+    ("I did not make this payment", "Risk & Security"),
     ("Please delete my data", "Privacy"),
     ("My payout of Rs 4,000 has not been credited", "Payments Ops"),
     ("Can you waive the fee this month?", "Account Manager"),
@@ -69,8 +74,14 @@ def test_escalation_rules(question, team):
     assert match_escalation(question).team == team
 
 
-def test_no_escalation_for_plain_questions():
-    assert match_escalation("What is the fee on the Growth plan? Is it ₹999?") is None
+@pytest.mark.parametrize("question", [
+    "What is the fee on the Growth plan? Is it ₹999?",
+    "How do I change my bank account for payouts?",
+    "How do I reset my password?",
+    "My store stopped loading, I didn't change anything",
+])
+def test_no_escalation_for_plain_questions(question):
+    assert match_escalation(question) is None
 
 
 def test_upset_detection():

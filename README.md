@@ -4,6 +4,8 @@
 
 AdminZero is a hub of seven AI agents for merchant-operations teams. Each agent takes over one repetitive internal job (campaign checks, reports, feature follow-ups, win-back plans, onboarding data entry, support answers), so the team can spend its time on merchants instead of admin. Every run is logged, and every agent has a playbook for the team.
 
+**Live site:** https://admin-zero.vercel.app (the [Guide](https://admin-zero.vercel.app/guide) shows how to use each agent)
+
 > All merchant data in this project is fictional.
 
 **Contents:** [Agents](#agents) · [How the agents are built](#how-the-agents-are-built) · [The website](#the-website) · [Run it locally](#run-it-locally-windows) · [Report Agent walkthrough](#try-the-report-agent-3-example-cases-step-by-step) · [Tests](#tests) · [Deploy](#deploy) · [How to use each agent](#how-to-use-each-agent-with-screenshots)
@@ -85,7 +87,7 @@ AdminZero/
 │   │   │   └── support_copilot/ retrieval.py (BM25), rules.py, graph.py, policies/
 │   │   └── routers/             one per agent, plus console.py
 │   ├── data/                    generators and fictional data: merchants, task log, sample forms and banners
-│   └── tests/                   180 tests, no network needed
+│   └── tests/                   188 tests, no network needed
 ├── frontend/
 │   ├── public/guide/            screenshots for the Guide page and this README
 │   └── src/
@@ -243,7 +245,7 @@ cd backend
 pytest
 ```
 
-180 tests cover the rules, the SQL guard, the churn model, the clustering, the GSTIN checksum and each agent's graph. The LLM steps are tested with fake clients, so tests need no API key or network.
+188 tests cover the rules, the SQL guard, the churn model, the clustering, the GSTIN checksum and each agent's graph. The LLM steps are tested with fake clients, so tests need no API key or network.
 
 ## Manual testing: steps, cases and observations
 
@@ -310,7 +312,7 @@ The whole app runs as **one Vercel project**: Vercel builds the React site into 
 
 **Steps** (you need a Vercel account, free is fine):
 
-1. On vercel.com, select **Add New → Project** and import this GitHub repository. Leave the root directory as the repository root; `vercel.json` sets the build.
+1. On vercel.com, select **Add New → Project** and import this GitHub repository. Leave the root directory as the repository root. Vercel spots FastAPI and suggests a "Services" preset: set **Application Preset** to **Other** instead (it then warns about a "possible configuration mismatch", which you can ignore). `vercel.json` sets the build.
 2. Under **Environment Variables**, add `LLM_API_KEY` (for example a Gemini key from Google AI Studio). Optional: `LLM_MODEL`, `LLM_BASE_URL` for another provider, `DEMO_RATE_LIMIT`, and `VITE_SPLINE_SCENE` / `VITE_RIVE_STATUS` (see [The website](#the-website)).
 3. Select **Deploy**. Every push to `main` deploys again.
 
@@ -321,7 +323,7 @@ Without `LLM_API_KEY`, the site still works in rules-only mode.
 - **The first request after a quiet spell is slower** (a cold start of about 2 seconds while the function loads the data and trains the churn model).
 - **Your key is protected by a rate limit:** 20 LLM runs per visitor IP every 10 minutes (`DEMO_RATE_LIMIT`, `DEMO_RATE_WINDOW_S`). After that, agents answer with rules only.
 
-**The weekly email (n8n)** needs a URL n8n can reach. Point the HTTP node in [docs/n8n](docs/n8n) at `https://<your-site>.vercel.app/api/agents/report-agent/weekly` instead of a tunnel.
+**The weekly email (n8n)** needs a URL n8n can reach. Point the HTTP node in [docs/n8n](docs/n8n) at `https://admin-zero.vercel.app/api/agents/report-agent/weekly` (or your own deployment's address) instead of a tunnel.
 
 **Docker:** `docker compose up --build` still runs the backend and n8n locally.
 

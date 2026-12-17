@@ -30,7 +30,7 @@ Answers routine merchant questions from the company's policy documents and shows
 | Team | When the question mentions |
 |---|---|
 | Legal (high priority) | A lawyer, legal notice, court, police, a consumer forum |
-| Risk & Security (high priority) | Fraud, hacking, unauthorised access, phishing, "someone logged in" |
+| Risk & Security (high priority) | Fraud, hacking, unauthorised access, phishing, "someone logged in / changed / withdrew…", "I never approved…", "without my permission", "it wasn't me" |
 | Privacy | Deleting data or closing the account |
 | Payments Ops | A specific payout, UTR or transaction that has not arrived |
 | Account Manager | A fee waiver or custom pricing |

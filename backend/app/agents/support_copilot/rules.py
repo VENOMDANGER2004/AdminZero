@@ -21,7 +21,10 @@ class Escalation:
 ESCALATION_RULES: list[tuple[re.Pattern, Escalation]] = [
     (re.compile(r"\b(lawyer|legal notice|court|police|fir|consumer forum|sue)\b", re.I),
      Escalation("Legal", "Mentions legal action.", "high", False)),
-    (re.compile(r"\b(fraud|hack(ed)?|unauthori[sz]ed|scam|stolen|phishing|did not make|didn't make|someone logged)\b", re.I),
+    (re.compile(r"\b(fraud|hack(ed)?|unauthori[sz]ed|scam|stolen|phishing|compromised|"
+                r"someone (else )?(logged|changed|accessed|added|removed|withdrew|took|used)|"
+                r"(i|we) (did not|didn't|never) (make|made|authori[sz]ed?|request(ed)?|approved?)|"
+                r"without my (permission|consent|knowledge)|(wasn't|was not) me)\b", re.I),
      Escalation("Risk & Security", "Possible unauthorised access or fraud.", "high", False)),
     (re.compile(r"\b(delete (all )?my data|data deletion|erase my data|personal data|dpdp|gdpr|close my account)\b", re.I),
      Escalation("Privacy", "Account closure or data deletion request.", "normal", False)),
