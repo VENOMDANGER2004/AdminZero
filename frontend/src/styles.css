@@ -354,10 +354,10 @@
     ol.principles { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s5); }
     .principles li:nth-child(3) { padding-left: 0; border-left: 0; }
     .draft-body { grid-template-columns: 1fr; }
-    .two-col.wide-right { grid-template-columns: 1fr; }
+    .two-col.wide-right { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 900px) {
-    .qc-grid, .two-col { grid-template-columns: 1fr; }
+    .qc-grid, .two-col { grid-template-columns: minmax(0, 1fr); }
     .how { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .how > div:nth-child(3) { padding-left: 0; border-left: 0; }
     .how > div:nth-child(n + 3) { border-top: 1px solid var(--rule); }
