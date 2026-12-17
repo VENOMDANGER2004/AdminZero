@@ -85,7 +85,7 @@ Two versions of the workflow are ready to import. Both have three nodes: a sched
 | Where n8n runs | URL for the HTTP Request node |
 |---|---|
 | The `docker-compose.yml` in this repo | `http://backend:8000/api/agents/report-agent/weekly` (already in the file) |
-| n8n cloud, backend deployed (e.g. on Render) | `https://<your-backend>.onrender.com/api/agents/report-agent/weekly` |
+| n8n cloud, with the live site | `https://admin-zero.vercel.app/api/agents/report-agent/weekly`, or your own Vercel deployment's address (best for the real Monday schedule) |
 | n8n cloud, backend on your laptop | A tunnel address, see below |
 
 n8n cloud cannot reach `localhost` on your laptop. To test from your laptop, use a free Cloudflare quick tunnel. Only expose a second copy of the backend with the LLM turned off, so nobody with the address can use your LLM quota (the weekly report needs no LLM):
