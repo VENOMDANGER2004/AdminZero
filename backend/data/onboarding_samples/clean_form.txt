@@ -1,0 +1,20 @@
+MERCHANT SIGNUP FORM
+
+Business name: Saffron Spice Kitchen
+Owner name: Ritika Menon
+Category: Restaurant
+Phone: +91 98201 45678
+Email: ritika@example.in
+Address: 14, Lane 5, Koregaon Park
+City: Pune
+PIN code: 411001
+GSTIN: 27AAKFS4821K1ZU
+FSSAI licence: 11524998000317
+
+MENU / PRICE LIST
+Paneer Butter Masala - Rs. 280
+Dal Makhani - Rs. 220
+Veg Biryani - Rs. 250
+Butter Naan - Rs. 60
+Masala Chaas - Rs. 70
+Gulab Jamun (2 pcs) - Rs. 90

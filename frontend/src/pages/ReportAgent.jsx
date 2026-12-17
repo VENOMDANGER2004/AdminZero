@@ -1,5 +1,8 @@
+import { motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { API_URL, api } from "../api.js";
+import { AgentHeader } from "../components.jsx";
+import { ENTER } from "../motion.js";
 
 const SOURCE = {
   saved_report: "Saved report",
@@ -189,20 +192,17 @@ export default function ReportAgent() {
 
   return (
     <div className="page">
-      <header className="page-head">
-        <h1>Report Agent</h1>
-        <p className="lead">
-          Ask a question about merchant performance in plain English. With an LLM key, the model writes one read-only SQL
-          query, a guard checks it before it runs, and the answer is summarised from the rows. Without a key, the agent
-          answers from a library of tested saved reports. The same reports build the weekly email.
+      <AgentHeader id="report-agent">
+        Ask a question about merchant performance in plain English. With an LLM key, the model writes one read-only
+        SQL query, a guard checks it before it runs, and the answer is summarised from the rows. Without a key, the
+        agent answers from a library of tested saved reports. The same reports build the weekly email.
+      </AgentHeader>
+      {catalog && (
+        <p className="small muted -mt-4 mb-6">
+          Data: {catalog.merchants} fictional merchants, {fmtDate(catalog.data_from)} to {fmtDate(catalog.data_through)}.
+          "Today" in reports is {fmtDate(catalog.data_through)}, the last day of data.
         </p>
-        {catalog && (
-          <p className="small muted">
-            Data: {catalog.merchants} fictional merchants, {fmtDate(catalog.data_from)} to {fmtDate(catalog.data_through)}.
-            "Today" in reports is {fmtDate(catalog.data_through)}, the last day of data.
-          </p>
-        )}
-      </header>
+      )}
 
       <form className="panel" onSubmit={submit}>
         <h2>Ask a question</h2>
@@ -214,12 +214,12 @@ export default function ReportAgent() {
             maxLength={500}
             aria-label="Question"
           />
-          <button className="btn primary" type="submit" disabled={loading || question.trim().length < 3}>
+          <button className="btn btn-primary" type="submit" disabled={loading || question.trim().length < 3}>
             {loading ? "Working…" : "Ask"}
           </button>
         </div>
-        <label className="check">
-          <input type="checkbox" checked={useLlm} onChange={(e) => setUseLlm(e.target.checked)} disabled={!llmOn} />
+        <label className="check mb-2">
+          <input type="checkbox" className="toggle toggle-sm toggle-accent" checked={useLlm} onChange={(e) => setUseLlm(e.target.checked)} disabled={!llmOn} />
           {llmOn
             ? "Let the LLM write SQL (untick to use saved reports only)"
             : "Rules-only mode: questions are matched to saved reports (add LLM_API_KEY to ask anything)"}
@@ -229,7 +229,7 @@ export default function ReportAgent() {
             <h2>Saved reports</h2>
             <div className="chips">
               {catalog.saved_reports.map((r) => (
-                <button key={r.id} type="button" className="btn small" title={`${r.description} Try: "${r.example}"`}
+                <button key={r.id} type="button" className="btn btn-sm btn-outline" title={`${r.description} Try: "${r.example}"`}
                   onClick={() => runSaved(r)} disabled={loading}>
                   {r.title}
                 </button>
@@ -237,29 +237,29 @@ export default function ReportAgent() {
             </div>
           </>
         )}
-        {error && <p className="error">{error}</p>}
+        {error && <p className="alert alert-error alert-soft mt-3" role="alert">{error}</p>}
       </form>
 
       {result && (
-        <section className="panel report-result">
+        <motion.section key={result.run_id} {...ENTER} className="panel report-result">
           <div className="row-between">
             <div>
               <h2 className="report-title">{result.title}</h2>
               <div className="small muted">
-                <span className={`pill source ${result.closest_match ? "closest" : result.source}`}>
+                <span className={`badge badge-sm ${result.closest_match || result.source === "no_match" ? "badge-warning badge-soft" : result.source === "llm_sql" ? "badge-accent badge-soft" : "badge-outline"}`}>
                   {result.closest_match ? "Closest saved report" : SOURCE[result.source]}
                 </span>
                 {result.period && <> · {result.period}</>} · run {result.run_id}
               </div>
             </div>
             {result.rows.length > 0 && (
-              <button className="btn small" type="button" onClick={() => downloadCsv(result)}>Download CSV</button>
+              <button className="btn btn-sm btn-outline" type="button" onClick={() => downloadCsv(result)}>Download CSV</button>
             )}
           </div>
 
           <p className="report-summary">{result.summary}</p>
           {result.notes.map((n) => (
-            <p key={n} className="note">{n}</p>
+            <p key={n} className="alert alert-soft text-sm my-2">{n}</p>
           ))}
 
           <Chart result={result} />
@@ -290,7 +290,7 @@ export default function ReportAgent() {
               <pre>{result.sql}</pre>
             </details>
           )}
-        </section>
+        </motion.section>
       )}
 
       <section className="panel">
@@ -303,11 +303,11 @@ export default function ReportAgent() {
               every number comes straight from the saved reports.
             </p>
           </div>
-          <button className="btn" type="button" onClick={previewWeekly} disabled={weeklyLoading}>
+          <button className="btn btn-outline" type="button" onClick={previewWeekly} disabled={weeklyLoading}>
             {weeklyLoading ? "Building…" : "Preview this week's email"}
           </button>
         </div>
-        {weekly?.error && <p className="error">{weekly.error}</p>}
+        {weekly?.error && <p className="alert alert-error alert-soft mt-3" role="alert">{weekly.error}</p>}
         {weekly?.html && (
           <>
             <p className="small">

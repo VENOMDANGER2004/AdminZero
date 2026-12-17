@@ -21,6 +21,26 @@ CREATE TABLE IF NOT EXISTS agent_runs (
     note          TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_runs_agent_time ON agent_runs (agent, started_at);
+CREATE TABLE IF NOT EXISTS follow_up_outbox (
+    id            TEXT PRIMARY KEY,
+    decided_at    TEXT NOT NULL,
+    merchant_id   TEXT NOT NULL,
+    business_name TEXT NOT NULL,
+    feature       TEXT NOT NULL,
+    channel       TEXT NOT NULL,
+    subject       TEXT,
+    message       TEXT NOT NULL,
+    status        TEXT NOT NULL           -- queued | rejected
+);
+
+CREATE TABLE IF NOT EXISTS onboarding_queue (
+    id            TEXT PRIMARY KEY,
+    submitted_at  TEXT NOT NULL,
+    business_name TEXT NOT NULL,
+    city          TEXT,
+    category      TEXT,
+    record        TEXT NOT NULL           -- the checked record as JSON
+);
 """
 
 
@@ -83,3 +103,31 @@ def outcome_counts(path: str, agent: str) -> dict[str, int]:
     query = "SELECT outcome, COUNT(*) AS n FROM agent_runs WHERE agent = ? GROUP BY outcome"
     with closing(_connect(path)) as conn:
         return {r["outcome"] or "none": r["n"] for r in conn.execute(query, (agent,)).fetchall()}
+
+
+def insert_outbox(path: str, row: dict[str, Any]) -> None:
+    cols = ", ".join(row.keys())
+    marks = ", ".join("?" for _ in row)
+    with closing(_connect(path)) as conn:
+        conn.execute(f"INSERT INTO follow_up_outbox ({cols}) VALUES ({marks})", list(row.values()))
+        conn.commit()
+
+
+def list_outbox(path: str, limit: int = 20) -> list[dict[str, Any]]:
+    with closing(_connect(path)) as conn:
+        rows = conn.execute("SELECT * FROM follow_up_outbox ORDER BY decided_at DESC LIMIT ?", (limit,)).fetchall()
+        return [dict(r) for r in rows]
+
+
+def insert_onboarding(path: str, row: dict[str, Any]) -> None:
+    with closing(_connect(path)) as conn:
+        cols = ", ".join(row)
+        marks = ", ".join("?" for _ in row)
+        conn.execute(f"INSERT INTO onboarding_queue ({cols}) VALUES ({marks})", list(row.values()))
+        conn.commit()
+
+
+def list_onboarding(path: str, limit: int = 20) -> list[dict[str, Any]]:
+    with closing(_connect(path)) as conn:
+        rows = conn.execute("SELECT * FROM onboarding_queue ORDER BY submitted_at DESC LIMIT ?", (limit,)).fetchall()
+        return [dict(r) for r in rows]

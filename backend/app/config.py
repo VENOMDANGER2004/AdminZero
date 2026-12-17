@@ -2,9 +2,15 @@
 
 from __future__ import annotations
 
+import os
 from functools import lru_cache
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+# Vercel's filesystem is read-only except /tmp. /tmp belongs to one function instance and is emptied on a
+# cold start, so on Vercel the run log, outbox and onboarding queue are temporary (fine for a demo).
+_WRITABLE = "/tmp/" if os.environ.get("VERCEL") else ""
 
 
 class Settings(BaseSettings):
@@ -19,12 +25,13 @@ class Settings(BaseSettings):
     llm_model: str = "gemini-2.5-flash"
     llm_timeout_s: float = 30.0
     # Optional: "low", "medium" or "high" for models that think before answering (Gemini, OpenAI o-series).
-    # "low" keeps Gemini Flash fast enough for interactive use. Empty = provider default.
-    llm_reasoning_effort: str = ""
+    # "low" keeps Gemini Flash fast enough for interactive use. Empty = provider default. Providers that do
+    # not support it are retried without it (see llm.py).
+    llm_reasoning_effort: str = "low"
 
-    database_path: str = "adminzero.db"
+    database_path: str = f"{_WRITABLE}adminzero.db"
     # Report Agent: read-only copy of data/merchants.csv and data/daily_metrics.csv, rebuilt at startup.
-    report_db_path: str = "report_data.db"
+    report_db_path: str = f"{_WRITABLE}report_data.db"
     report_data_dir: str = ""  # empty = backend/data
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
 
